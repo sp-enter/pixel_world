@@ -7,53 +7,61 @@
   <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-  <div id="app">
 
-    <div id="sidebar">
-      <div class="logo">⚗️ Pixel World</div>
-      <p class="tagline">Paint. Watch. Wonder.</p>
-
-      <div class="section-label">ELEMENTS</div>
-      <div id="elements"></div>
-
-      <div class="section-label">BRUSH SIZE</div>
-      <div class="brush-row">
-        <input type="range" id="brushSize" min="1" max="12" value="3"/>
-        <span id="brushLabel">3px</span>
-      </div>
-
-      <div class="section-label">ACTIONS</div>
-      <div class="action-btns">
-        <button id="btnClear" class="action-btn">🗑 Clear</button>
-        <button id="btnPause" class="action-btn">⏸ Pause</button>
-        <button id="btnPreset" class="action-btn">🎲 Random</button>
-      </div>
-
-      <div class="section-label">SPEED</div>
-      <div class="brush-row">
-        <input type="range" id="speedSlider" min="1" max="5" value="3"/>
-        <span id="speedLabel">×3</span>
-      </div>
-
-      <div class="tips">
-        <div class="tip">🖱 Click &amp; drag to draw</div>
-        <div class="tip">⌨ 1–0 to pick element</div>
-        <div class="tip">Space to pause</div>
-        <div class="tip">C to clear</div>
-      </div>
-
-      <div id="stats">
-        <span id="fps">60 FPS</span>
-        <span id="cellCount">0 cells</span>
-      </div>
-    </div>
-
-    <div id="canvas-wrap">
-      <canvas id="c"></canvas>
-      <div id="cursor-label"></div>
-    </div>
-
+  <!-- FULL SCREEN CANVAS -->
+  <div id="canvas-wrap">
+    <canvas id="c"></canvas>
   </div>
+
+  <!-- TOP-LEFT HINTS -->
+  <div id="hints">
+    <div class="hint-row"><span class="hkey">1–9</span> pick element</div>
+    <div class="hint-row"><span class="hkey">Space</span> pause</div>
+    <div class="hint-row"><span class="hkey">C</span> clear</div>
+    <div class="hint-row"><span class="hkey">drag</span> draw</div>
+  </div>
+
+  <!-- TOP-RIGHT STATS -->
+  <div id="info">
+    <div><b id="fps">60</b> fps</div>
+    <div><b id="cellCount">0</b> cells</div>
+    <div id="pauseTag" style="display:none;color:#f97316">⏸ PAUSED</div>
+  </div>
+
+  <!-- FLOATING BOTTOM TOOLBAR -->
+  <div id="toolbar">
+    <div class="logo-chip">⚗ Pixel</div>
+    <div class="div"></div>
+
+    <!-- Elements injected by JS -->
+    <div id="elements" style="display:contents"></div>
+
+    <div class="div"></div>
+
+    <!-- Brush size -->
+    <div class="brush-wrap">
+      <label>Brush</label>
+      <input type="range" id="brushSize" min="1" max="20" value="8"/>
+      <label id="brushLabel">3</label>
+    </div>
+
+    <div class="div"></div>
+
+    <!-- Speed -->
+    <div class="brush-wrap">
+      <label>Speed</label>
+      <input type="range" id="speedSlider" min="1" max="6" value="3"/>
+    </div>
+
+    <div class="div"></div>
+
+    <button class="act-btn" id="btnPreset" title="Random preset">🎲</button>
+    <button class="act-btn" id="btnPause"  title="Pause (Space)">⏸</button>
+    <button class="act-btn" id="btnClear"  title="Clear (C)">🗑</button>
+  </div>
+
+  <div id="cursor-label"></div>
+
   <script src="app.js"></script>
 </body>
 </html>
